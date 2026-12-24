@@ -1,0 +1,1 @@
+vless://9419f782-b18e-4c4b-ae95-a7a279fd021f@104.18.27.137:443?security=tls&type=ws&path=/Telegram-WangCai2&host=jamph131-1228.pages.dev&packetEncoding=xudp&sni=jamph131-1228.pages.dev&fp=chrome&encryption=none#USA-123ms-28.1Mbps
