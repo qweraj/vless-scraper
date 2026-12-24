@@ -24,8 +24,9 @@ def fetch_page() -> str:
     response.raise_for_status()
     return response.text
 
-def parse_nodes(html: str) -> list:
-    soup = BeautifulSoup(html, 'html.parser')
+# 🌟 修复：将参数名从 html 改为 page_html，避免与内置 html 模块冲突
+def parse_nodes(page_html: str) -> list:
+    soup = BeautifulSoup(page_html, 'html.parser')
     nodes = []
     
     # 查找所有包含 VLESS 关键字的文本节点
@@ -75,6 +76,7 @@ def parse_nodes(html: str) -> list:
                         
                 if vless_link:
                     # 🌟 核心修复：反转义 HTML 实体 (将 &amp; 还原为 &)
+                    # 现在 html 指向的是正确的内置模块，而不是字符串参数
                     clean_link = html.unescape(vless_link).strip()
                     if clean_link.lower().startswith('vless://'):
                         nodes.append({
@@ -128,9 +130,9 @@ def send_to_telegram(count: int):
 def main():
     print(f"🌐 正在获取页面: {TARGET_URL}")
     try:
-        html_content = fetch_page()
+        page_html = fetch_page()
         print("🔍 正在解析节点...")
-        nodes = parse_nodes(html_content)
+        nodes = parse_nodes(page_html)
         print(f"📊 找到 {len(nodes)} 个符合条件的节点。")
         
         # 处理并重命名节点
