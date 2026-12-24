@@ -1,15 +1,19 @@
 import os
 import re
 import html
+import ssl
+import asyncio
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urlparse, urlunparse, quote
+from urllib.parse import urlparse, urlunparse, quote, parse_qs
 
 # ================= 配置区 =================
 TARGET_URL = "https://outlinekeys.com/country/usa/"
 MIN_SPEED_MBPS = 20.0
 COUNTRY_NAME = "USA"
 OUTPUT_FILE = "subscription.txt"
+TEST_TIMEOUT = 3  # 单个节点连通性测试超时时间（秒）
+MAX_CONCURRENT_TESTS = 20  # 最大并发测试数，防止对服务器造成压力
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -29,36 +33,26 @@ def parse_nodes(page_html: str) -> list:
     nodes = []
     seen_links = set()
     
-    # 🌟 核心改进：直接收集页面上所有可能包含 vless 链接的元素
     candidate_elements = []
-    
-    # 1. 收集 <a> 标签中 href 以 vless:// 开头的元素
     for a_tag in soup.find_all('a', href=re.compile(r'^vless://', re.IGNORECASE)):
         candidate_elements.append((a_tag, a_tag['href']))
         
-    # 2. 收集所有带有 data-* 属性且值以 vless:// 开头的元素 (常见于"点击复制"按钮)
     for tag in soup.find_all(True):
         for attr_name, attr_value in tag.attrs.items():
             if attr_name.startswith('data-') and isinstance(attr_value, str) and attr_value.lower().startswith('vless://'):
                 candidate_elements.append((tag, attr_value))
-                break # 当前标签找到一个匹配属性即可，跳出内层循环
+                break
                 
     for elem, raw_link in candidate_elements:
-        # 反转义 HTML 实体 (彻底修复 &amp; 问题)
         clean_link = html.unescape(raw_link).strip()
-        
-        # 去重
         if clean_link in seen_links:
             continue
         seen_links.add(clean_link)
         
-        # 向上查找包含该链接的 UI 卡片容器 (最多向上追溯 8 层)
         container = elem
         for _ in range(8):
             if container.name in ['div', 'article', 'section', 'li', 'tr', 'td']:
                 text_content = container.get_text(separator=' ', strip=True)
-                
-                # 验证是否为 VLESS 协议 (使用单词边界避免误匹配)
                 if re.search(r'\bVLESS\b', text_content, re.IGNORECASE):
                     speed_match = re.search(r'([\d\.]+)\s*Mbit/s', text_content, re.IGNORECASE)
                     latency_match = re.search(r'(\d+)\s*ms', text_content, re.IGNORECASE)
@@ -66,24 +60,63 @@ def parse_nodes(page_html: str) -> list:
                     if speed_match and latency_match:
                         speed = float(speed_match.group(1))
                         latency = int(latency_match.group(1))
-                        
                         if speed >= MIN_SPEED_MBPS:
-                            nodes.append({
-                                'latency': latency,
-                                'speed': speed,
-                                'link': clean_link
-                            })
-                            
-                    # 无论是否满足速度要求，只要找到了对应的卡片容器，就停止向上查找
-                    # 这能有效避免重复匹配到更外层的父级容器
+                            nodes.append({'latency': latency, 'speed': speed, 'link': clean_link})
                     break 
-                    
             if container.parent:
                 container = container.parent
             else:
                 break
-                
     return nodes
+
+# 🌟 新增：异步 TLS/TCP 连通性测试
+async def test_connectivity(vless_url: str) -> bool:
+    try:
+        parsed = urlparse(vless_url)
+        address = parsed.hostname
+        port = parsed.port or 443
+        query = parse_qs(parsed.query)
+        security = query.get('security', ['tls'])[0]
+        sni = query.get('sni', [address])[0]
+        
+        if security in ['tls', 'reality']:
+            context = ssl.create_default_context()
+            context.check_hostname = False  # 允许自签名证书
+            context.verify_mode = ssl.CERT_NONE
+            reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(address, port, ssl=context, server_hostname=sni),
+                timeout=TEST_TIMEOUT
+            )
+        else:
+            # 明文 TCP 测试 (极少情况)
+            reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(address, port),
+                timeout=TEST_TIMEOUT
+            )
+        
+        writer.close()
+        await writer.wait_closed()
+        return True
+    except Exception:
+        return False
+
+async def filter_alive_nodes(nodes: list) -> list:
+    print(f"🔍 开始对 {len(nodes)} 个节点进行并发连通性测试 (超时 {TEST_TIMEOUT}s)...")
+    
+    # 限制并发数，保护目标服务器并避免 GitHub 网络限制
+    semaphore = asyncio.Semaphore(MAX_CONCURRENT_TESTS)
+    
+    async def bounded_test(node):
+        async with semaphore:
+            is_alive = await test_connectivity(node['link'])
+            return node if is_alive else None
+
+    tasks = [bounded_test(node) for node in nodes]
+    results = await asyncio.gather(*tasks)
+    
+    alive_nodes = [node for node in results if node is not None]
+    print(f"✅ 连通性测试完成！存活节点: {len(alive_nodes)} / {len(nodes)}")
+    return alive_nodes
 
 def rename_node(vless_link: str, country: str, latency: int, speed: float) -> str:
     try:
@@ -96,15 +129,15 @@ def rename_node(vless_link: str, country: str, latency: int, speed: float) -> st
         print(f"⚠️ 解析链接失败: {e}")
         return vless_link
 
-def send_to_telegram(count: int):
+def send_to_telegram(total_found: int, alive_count: int):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("⚠️ Telegram 凭据未设置，跳过推送。")
         return
         
-    message = f"✅ **VLESS 节点抓取任务完成**\n\n"
-    message += f"📊 本次共获取并保存了 **{count}** 个\n"
-    message += f"🚀 速度 > {MIN_SPEED_MBPS} Mbit/s 的优质节点。\n\n"
-    message += f"📁 文件已自动更新至仓库的 `{OUTPUT_FILE}`，可直接用于订阅。"
+    message = f"✅ **VLESS 节点抓取与测活完成**\n\n"
+    message += f"📊 页面共找到: **{total_found}** 个 (速度 > {MIN_SPEED_MBPS} Mbit/s)\n"
+    message += f"💓 连通性测试后存活: **{alive_count}** 个\n\n"
+    message += f"📁 有效节点已自动更新至仓库的 `{OUTPUT_FILE}`，可直接订阅使用。"
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
@@ -125,18 +158,26 @@ def main():
         page_html = fetch_page()
         print("🔍 正在解析节点...")
         nodes = parse_nodes(page_html)
-        print(f"📊 找到 {len(nodes)} 个符合条件的节点。")
+        print(f"📊 初步筛选出 {len(nodes)} 个符合速度要求的节点。")
+        
+        if not nodes:
+            print("⚠️ 未找到符合条件的节点，任务结束。")
+            send_to_telegram(0, 0)
+            return
+
+        # 🌟 执行异步连通性测试
+        alive_nodes = asyncio.run(filter_alive_nodes(nodes))
         
         final_links = []
-        for node in nodes:
+        for node in alive_nodes:
             renamed_link = rename_node(node['link'], COUNTRY_NAME, node['latency'], node['speed'])
             final_links.append(renamed_link)
             
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
             f.write('\n'.join(final_links))
-        print(f"💾 已成功保存至 {OUTPUT_FILE}")
+        print(f"💾 已成功将 {len(final_links)} 个有效节点保存至 {OUTPUT_FILE}")
         
-        send_to_telegram(len(nodes))
+        send_to_telegram(len(nodes), len(alive_nodes))
         
     except Exception as e:
         print(f"❌ 运行出错: {e}")
