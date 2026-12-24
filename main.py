@@ -1,14 +1,15 @@
 import os
 import re
+import html
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import quote
-from typing import List, Dict, Any
+from urllib.parse import urlparse, urlunparse, quote
 
 # ================= 配置区 =================
 TARGET_URL = "https://outlinekeys.com/country/usa/"
 MIN_SPEED_MBPS = 20.0
-COUNTRY_NAME = "USA"  # 命名前缀，可根据需要修改
+COUNTRY_NAME = "USA"
+OUTPUT_FILE = "subscription.txt"
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -17,20 +18,18 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 def fetch_page() -> str:
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
-    # 如果遇到 403 Forbidden，请 pip install curl_cffi 并使用 from curl_cffi import requests
     response = requests.get(TARGET_URL, headers=headers, timeout=15)
     response.raise_for_status()
     return response.text
 
-def parse_nodes(html: str) -> List[Dict[str, Any]]:
+def parse_nodes(html: str) -> list:
     soup = BeautifulSoup(html, 'html.parser')
     nodes = []
     
     # 查找所有包含 VLESS 关键字的文本节点
     for element in soup.find_all(string=re.compile(r'VLESS', re.IGNORECASE)):
-        # 向上查找包含完整信息的容器 (通常是 div, article 或 li)
         container = element.parent
         for _ in range(5):
             if container.name in ['div', 'article', 'section', 'li', 'tr']:
@@ -58,7 +57,7 @@ def parse_nodes(html: str) -> List[Dict[str, Any]]:
                 if link_elem:
                     vless_link = link_elem['href']
                 
-                # 策略 2: 检查常见的 data 属性 (如一键复制按钮)
+                # 策略 2: 检查常见的 data 属性
                 if not vless_link:
                     for tag in container.find_all(True):
                         for attr in ['data-clipboard-text', 'data-link', 'data-vless', 'data-url', 'data-config']:
@@ -75,65 +74,49 @@ def parse_nodes(html: str) -> List[Dict[str, Any]]:
                         vless_link = matches[0]
                         
                 if vless_link:
-                    nodes.append({
-                        'latency': latency,
-                        'speed': speed,
-                        'link': vless_link.strip()
-                    })
-                    
-    # 去重
+                    # 🌟 核心修复：反转义 HTML 实体 (将 &amp; 还原为 &)
+                    clean_link = html.unescape(vless_link).strip()
+                    if clean_link.lower().startswith('vless://'):
+                        nodes.append({
+                            'latency': latency,
+                            'speed': speed,
+                            'link': clean_link
+                        })
+                        
+    # 去重 (基于清理后的链接)
     unique_nodes = {node['link']: node for node in nodes}.values()
     return list(unique_nodes)
 
 def rename_node(vless_link: str, country: str, latency: int, speed: float) -> str:
     try:
-        # 分离原有的 remark (如果有)
-        if '#' in vless_link:
-            base_link, _ = vless_link.rsplit('#', 1)
-        else:
-            base_link = vless_link
-            
+        parsed = urlparse(vless_link)
         # 格式化新命名: 国家-延时-速度
         new_remark = f"{country}-{latency}ms-{speed}Mbps"
-        new_remark_encoded = quote(new_remark)
+        # URL 编码备注，确保特殊字符安全
+        new_fragment = quote(new_remark, safe='')
         
-        return f"{base_link}#{new_remark_encoded}"
+        # 替换原有的 fragment (备注) 并重新组合 URL
+        new_parsed = parsed._replace(fragment=new_fragment)
+        return urlunparse(new_parsed)
     except Exception as e:
-        print(f"Error parsing link: {e}")
+        print(f"⚠️ 解析链接失败: {e}")
         return vless_link
 
-def send_to_telegram(nodes: List[Dict[str, Any]]):
+def send_to_telegram(count: int):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        print("❌ Telegram 凭据未设置，请检查 GitHub Secrets。")
+        print("⚠️ Telegram 凭据未设置，跳过推送。")
         return
         
-    if not nodes:
-        print(f"⚠️ 未找到速度大于 {MIN_SPEED_MBPS} Mbit/s 的节点。")
-        return
-
-    # 按速度降序排序
-    nodes.sort(key=lambda x: x['speed'], reverse=True)
-    
-    # 限制推送数量，避免超过 Telegram 单条消息 4096 字符限制
-    max_push = 10
-    nodes_to_push = nodes[:max_push]
-
-    message = f"🔥 发现 {len(nodes)} 个高质量 VLESS 节点 (速度 > {MIN_SPEED_MBPS} Mbit/s)\n"
-    message += f"🏆 推送前 {len(nodes_to_push)} 个最佳节点 (点击代码块可一键复制):\n\n"
-    
-    for i, node in enumerate(nodes_to_push, 1):
-        new_link = rename_node(node['link'], COUNTRY_NAME, node['latency'], node['speed'])
-        message += f"{i}. \n`{new_link}`\n\n"
-        
-    if len(nodes) > max_push:
-        message += f"ℹ️ ... 还有 {len(nodes) - max_push} 个达标节点未显示。"
+    message = f"✅ **VLESS 节点抓取任务完成**\n\n"
+    message += f"📊 本次共获取并保存了 **{count}** 个\n"
+    message += f"🚀 速度 > {MIN_SPEED_MBPS} Mbit/s 的优质节点。\n\n"
+    message += f"📁 文件已自动更新至仓库的 `{OUTPUT_FILE}`，可直接用于订阅。"
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": message,
-        "parse_mode": "Markdown",
-        "disable_web_page_preview": True
+        "parse_mode": "Markdown"
     }
     
     response = requests.post(url, json=payload)
@@ -145,13 +128,28 @@ def send_to_telegram(nodes: List[Dict[str, Any]]):
 def main():
     print(f"🌐 正在获取页面: {TARGET_URL}")
     try:
-        html = fetch_page()
+        html_content = fetch_page()
         print("🔍 正在解析节点...")
-        nodes = parse_nodes(html)
+        nodes = parse_nodes(html_content)
         print(f"📊 找到 {len(nodes)} 个符合条件的节点。")
-        send_to_telegram(nodes)
+        
+        # 处理并重命名节点
+        final_links = []
+        for node in nodes:
+            renamed_link = rename_node(node['link'], COUNTRY_NAME, node['latency'], node['speed'])
+            final_links.append(renamed_link)
+            
+        # 保存到文件 (供 GitHub 订阅使用)
+        with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(final_links))
+        print(f"💾 已成功保存至 {OUTPUT_FILE}")
+        
+        # Telegram 仅推送统计数量
+        send_to_telegram(len(nodes))
+        
     except Exception as e:
         print(f"❌ 运行出错: {e}")
+        raise e
 
 if __name__ == "__main__":
     main()
