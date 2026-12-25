@@ -51,7 +51,7 @@ dns:
 proxy-providers:
   my_nodes:
     type: http
-    url: "https://raw.githubusercontent.com/qweraj/vless-scraper/main/subscription.txt"
+    url: "https://gh-proxy.org/https://raw.githubusercontent.com/qweraj/vless-scraper/main/subscription.txt"
     interval: 3600
     path: ./proxy_providers/my_nodes.yaml
     health-check:
