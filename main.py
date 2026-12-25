@@ -10,10 +10,11 @@ from urllib.parse import urlparse, urlunparse, quote, parse_qs
 # ================= 配置区 =================
 TARGET_URL = "https://outlinekeys.com/country/usa/"
 MIN_SPEED_MBPS = 20.0
-COUNTRY_NAME = "USA"
+# 🌟 修改：将国家名称改为中文
+COUNTRY_NAME = "美国" 
 OUTPUT_FILE = "subscription.txt"
 TEST_TIMEOUT = 3  # 单个节点连通性测试超时时间（秒）
-MAX_CONCURRENT_TESTS = 20  # 最大并发测试数，防止对服务器造成压力
+MAX_CONCURRENT_TESTS = 20  # 最大并发测试数
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -69,7 +70,6 @@ def parse_nodes(page_html: str) -> list:
                 break
     return nodes
 
-# 🌟 新增：异步 TLS/TCP 连通性测试
 async def test_connectivity(vless_url: str) -> bool:
     try:
         parsed = urlparse(vless_url)
@@ -81,14 +81,13 @@ async def test_connectivity(vless_url: str) -> bool:
         
         if security in ['tls', 'reality']:
             context = ssl.create_default_context()
-            context.check_hostname = False  # 允许自签名证书
+            context.check_hostname = False
             context.verify_mode = ssl.CERT_NONE
             reader, writer = await asyncio.wait_for(
                 asyncio.open_connection(address, port, ssl=context, server_hostname=sni),
                 timeout=TEST_TIMEOUT
             )
         else:
-            # 明文 TCP 测试 (极少情况)
             reader, writer = await asyncio.wait_for(
                 asyncio.open_connection(address, port),
                 timeout=TEST_TIMEOUT
@@ -102,8 +101,6 @@ async def test_connectivity(vless_url: str) -> bool:
 
 async def filter_alive_nodes(nodes: list) -> list:
     print(f"🔍 开始对 {len(nodes)} 个节点进行并发连通性测试 (超时 {TEST_TIMEOUT}s)...")
-    
-    # 限制并发数，保护目标服务器并避免 GitHub 网络限制
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_TESTS)
     
     async def bounded_test(node):
@@ -118,10 +115,13 @@ async def filter_alive_nodes(nodes: list) -> list:
     print(f"✅ 连通性测试完成！存活节点: {len(alive_nodes)} / {len(nodes)}")
     return alive_nodes
 
-def rename_node(vless_link: str, country: str, latency: int, speed: float) -> str:
+# 🌟 修改：重命名函数，使用 index 替代 latency 和 speed
+def rename_node(vless_link: str, country: str, index: int) -> str:
     try:
         parsed = urlparse(vless_link)
-        new_remark = f"{country}-{latency}ms-{speed}Mbps"
+        # 🌟 核心修改：格式化为 "国家-序号" (例如: 美国-01)
+        # :02d 表示至少两位数，不足补零 (01, 02 ... 10, 11)
+        new_remark = f"{country}-{index:02d}"
         new_fragment = quote(new_remark, safe='')
         new_parsed = parsed._replace(fragment=new_fragment)
         return urlunparse(new_parsed)
@@ -165,12 +165,12 @@ def main():
             send_to_telegram(0, 0)
             return
 
-        # 🌟 执行异步连通性测试
         alive_nodes = asyncio.run(filter_alive_nodes(nodes))
         
         final_links = []
-        for node in alive_nodes:
-            renamed_link = rename_node(node['link'], COUNTRY_NAME, node['latency'], node['speed'])
+        # 🌟 修改：使用 enumerate 获取序号，从 1 开始
+        for i, node in enumerate(alive_nodes, start=1):
+            renamed_link = rename_node(node['link'], COUNTRY_NAME, i)
             final_links.append(renamed_link)
             
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
