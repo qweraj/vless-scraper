@@ -119,7 +119,6 @@ def rename_node(vless_link: str, country: str, index: int) -> str:
     except Exception:
         return vless_link
 
-# 🌟 核心：将 VLESS 链接解析为 Clash 支持的 Proxy 字典
 def parse_vless_to_clash(vless_url: str, name: str) -> dict:
     try:
         if not vless_url.startswith('vless://'): return None
@@ -166,7 +165,6 @@ def parse_vless_to_clash(vless_url: str, name: str) -> dict:
         print(f"⚠️ 解析 VLESS 失败: {e}")
         return None
 
-# 🌟 生成完整的 Clash YAML 配置
 def generate_clash_config(proxies_list: list) -> str:
     proxy_names = [p['name'] for p in proxies_list]
     
@@ -175,7 +173,14 @@ def generate_clash_config(proxies_list: list) -> str:
         'unified-delay': True, 'geodata-mode': True, 'tcp-concurrent': True,
         'external-controller': '127.0.0.1:9090', 'find-process-mode': 'strict',
         'profile': {'store-selected': True, 'store-fake-ip': True},
-        'sniffer': {'enable': True, 'sniff': {'TLS': {'ports': [443, 8443]}, 'HTTP': {'ports': [80, 8080-8880], 'override-destination': True}}},
+        # 🌟 核心修复：将 8080-8880 改为字符串 '8080-8880'，防止被 Python 当作减法计算为 -800
+        'sniffer': {
+            'enable': True, 
+            'sniff': {
+                'TLS': {'ports': [443, 8443]}, 
+                'HTTP': {'ports': [80, '8080-8880'], 'override-destination': True}
+            }
+        },
         'dns': {
             'enable': True, 'listen': '0.0.0.0:1053', 'ipv6': False, 'enhanced-mode': 'fake-ip',
             'fake-ip-range': '198.18.0.1/16', 'default-nameserver': ['223.5.5.5', '119.29.29.29'],
@@ -183,7 +188,7 @@ def generate_clash_config(proxies_list: list) -> str:
             'fallback': ['https://dns.cloudflare.com/dns-query', 'https://dns.google/dns-query'],
             'fallback-filter': {'geoip': True, 'ipcidr': ['240.0.0.0/4']}
         },
-        'proxies': proxies_list, # 🌟 直接嵌入所有节点
+        'proxies': proxies_list,
         'proxy-groups': [
             {'name': '🚀 节点选择', 'type': 'select', 'proxies': ['♻️ 自动选择', '⚖️ 负载均衡', '🇺🇸 美国节点', 'DIRECT'] + proxy_names},
             {'name': '♻️ 自动选择', 'type': 'url-test', 'proxies': proxy_names, 'url': 'http://www.gstatic.com/generate_204', 'interval': 300, 'tolerance': 50},
@@ -206,7 +211,6 @@ def generate_clash_config(proxies_list: list) -> str:
             'MATCH,🐟 漏网之鱼'
         ]
     }
-    # 使用 PyYAML 生成标准 YAML 格式，确保 FlClash 完美识别
     return yaml.dump(config, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
 def send_to_telegram(total_found: int, alive_count: int):
@@ -236,16 +240,13 @@ def main():
             renamed_link = rename_node(node['link'], COUNTRY_NAME, i)
             final_links.append(renamed_link)
             
-            # 🌟 解析为 Clash 格式
             clash_proxy = parse_vless_to_clash(renamed_link, f"{COUNTRY_NAME}-{i:02d}")
             if clash_proxy:
                 clash_proxies.append(clash_proxy)
             
-        # 保存纯文本订阅 (供 v2rayN/Shadowrocket 使用)
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
             f.write('\n'.join(final_links))
             
-        # 🌟 生成完整的 Clash YAML (供 FlClash 使用)
         clash_yaml = generate_clash_config(clash_proxies)
         with open(CLASH_CONFIG_FILE, 'w', encoding='utf-8') as f:
             f.write(clash_yaml)
