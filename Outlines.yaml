@@ -50,7 +50,7 @@ dns:
 # 🌟 核心：使用 proxy-providers 自动拉取节点
 proxy-providers:
   my_nodes:
-    type: http
+    type: file
     url: "https://gh-proxy.org/https://raw.githubusercontent.com/qweraj/vless-scraper/refs/heads/main/subscription.yaml"
     interval: 3600
     path: ./proxy_providers/my_nodes.yaml
