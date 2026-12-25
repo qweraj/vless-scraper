@@ -10,11 +10,11 @@ from urllib.parse import urlparse, urlunparse, quote, parse_qs
 # ================= 配置区 =================
 TARGET_URL = "https://outlinekeys.com/country/usa/"
 MIN_SPEED_MBPS = 20.0
-# 🌟 修改：将国家名称改为中文
-COUNTRY_NAME = "美国" 
+COUNTRY_NAME = "美国"
 OUTPUT_FILE = "subscription.txt"
-TEST_TIMEOUT = 3  # 单个节点连通性测试超时时间（秒）
-MAX_CONCURRENT_TESTS = 20  # 最大并发测试数
+CLASH_CONFIG_FILE = "Outlines.yaml"
+TEST_TIMEOUT = 3
+MAX_CONCURRENT_TESTS = 20
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -115,12 +115,9 @@ async def filter_alive_nodes(nodes: list) -> list:
     print(f"✅ 连通性测试完成！存活节点: {len(alive_nodes)} / {len(nodes)}")
     return alive_nodes
 
-# 🌟 修改：重命名函数，使用 index 替代 latency 和 speed
 def rename_node(vless_link: str, country: str, index: int) -> str:
     try:
         parsed = urlparse(vless_link)
-        # 🌟 核心修改：格式化为 "国家-序号" (例如: 美国-01)
-        # :02d 表示至少两位数，不足补零 (01, 02 ... 10, 11)
         new_remark = f"{country}-{index:02d}"
         new_fragment = quote(new_remark, safe='')
         new_parsed = parsed._replace(fragment=new_fragment)
@@ -128,6 +125,181 @@ def rename_node(vless_link: str, country: str, index: int) -> str:
     except Exception as e:
         print(f"⚠️ 解析链接失败: {e}")
         return vless_link
+
+# 🌟 新增：自动生成 Clash 配置文件
+def generate_clash_config(subscription_url: str) -> str:
+    return f"""# ==========================================
+# Clash 配置文件 - 由 GitHub Action 自动生成
+# 节点订阅源: {subscription_url}
+# ==========================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+unified-delay: true
+geodata-mode: true
+tcp-concurrent: true
+external-controller: 127.0.0.1:9090
+
+find-process-mode: strict
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://dns.cloudflare.com/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    ipcidr:
+      - 240.0.0.0/4
+
+# 🌟 核心：使用 proxy-providers 自动拉取节点
+proxy-providers:
+  my_nodes:
+    type: http
+    url: "{subscription_url}"
+    interval: 3600
+    path: ./proxy_providers/my_nodes.yaml
+    health-check:
+      enable: true
+      interval: 600
+      url: http://www.gstatic.com/generate_204
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - ⚖️ 负载均衡
+      - 🇺🇸 美国节点
+      - DIRECT
+    use:
+      - my_nodes
+
+  - name: "♻️ 自动选择"
+    type: url-test
+    include: ".*"
+    use:
+      - my_nodes
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+
+  - name: "🇺🇸 美国节点"
+    type: select
+    include: ".*"
+    use:
+      - my_nodes
+
+  - name: "⚖️ 负载均衡"
+    type: load-balance
+    strategy: consistent-hashing
+    include: ".*"
+    use:
+      - my_nodes
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+
+  - name: "🛑 广告拦截"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🧹 软件净化"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🌍 国外代理"
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - ♻️ 自动选择
+      - DIRECT
+    use:
+      - my_nodes
+
+  - name: "🎯 国内直连"
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🐟 漏网之鱼"
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - DIRECT
+
+rules:
+  # 1. 广告拦截 (REJECT)
+  - DOMAIN-SUFFIX,ad.com,🛑 广告拦截
+  - DOMAIN-KEYWORD,admarvel,🛑 广告拦截
+  - DOMAIN-KEYWORD,admaster,🛑 广告拦截
+  - DOMAIN-KEYWORD,adsage,🛑 广告拦截
+  - DOMAIN-KEYWORD,adwords,🛑 广告拦截
+  - DOMAIN-KEYWORD,analytics,🛑 广告拦截
+  - DOMAIN-SUFFIX,appsflyer.com,🛑 广告拦截
+  - DOMAIN-SUFFIX,adjust.com,🛑 广告拦截
+
+  # 2. 软件净化 (拦截追踪器和崩溃日志)
+  - DOMAIN-KEYWORD,tracker,🧹 软件净化
+  - DOMAIN-SUFFIX,crashlytics.com,🧹 软件净化
+  - DOMAIN-SUFFIX,firebaseio.com,🧹 软件净化
+  - DOMAIN-SUFFIX,bugsnag.com,🧹 软件净化
+
+  # 3. 国外代理 (常见被墙或国外网站)
+  - DOMAIN-SUFFIX,google.com,🌍 国外代理
+  - DOMAIN-SUFFIX,youtube.com,🌍 国外代理
+  - DOMAIN-SUFFIX,github.com,🌍 国外代理
+  - DOMAIN-SUFFIX,telegram.org,🌍 国外代理
+  - DOMAIN-SUFFIX,twitter.com,🌍 国外代理
+  - DOMAIN-SUFFIX,facebook.com,🌍 国外代理
+  - DOMAIN-KEYWORD,google,🌍 国外代理
+  - GEOIP,US,🌍 国外代理
+  - GEOIP,JP,🌍 国外代理
+
+  # 4. 国内直连 (DIRECT)
+  - DOMAIN-SUFFIX,cn,🎯 国内直连
+  - DOMAIN-SUFFIX,baidu.com,🎯 国内直连
+  - DOMAIN-SUFFIX,qq.com,🎯 国内直连
+  - DOMAIN-SUFFIX,weibo.com,🎯 国内直连
+  - DOMAIN-SUFFIX,taobao.com,🎯 国内直连
+  - DOMAIN-SUFFIX,jd.com,🎯 国内直连
+  - DOMAIN-SUFFIX,bilibili.com,🎯 国内直连
+  - GEOIP,CN,🎯 国内直连
+
+  # 5. 漏网之鱼 (Final)
+  - MATCH,🐟 漏网之鱼
+"""
 
 def send_to_telegram(total_found: int, alive_count: int):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -137,7 +309,7 @@ def send_to_telegram(total_found: int, alive_count: int):
     message = f"✅ **VLESS 节点抓取与测活完成**\n\n"
     message += f"📊 页面共找到: **{total_found}** 个 (速度 > {MIN_SPEED_MBPS} Mbit/s)\n"
     message += f"💓 连通性测试后存活: **{alive_count}** 个\n\n"
-    message += f"📁 有效节点已自动更新至仓库的 `{OUTPUT_FILE}`，可直接订阅使用。"
+    message += f"📁 节点与 Clash 配置已自动更新至仓库。"
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
@@ -168,14 +340,24 @@ def main():
         alive_nodes = asyncio.run(filter_alive_nodes(nodes))
         
         final_links = []
-        # 🌟 修改：使用 enumerate 获取序号，从 1 开始
         for i, node in enumerate(alive_nodes, start=1):
             renamed_link = rename_node(node['link'], COUNTRY_NAME, i)
             final_links.append(renamed_link)
             
+        # 保存节点文件
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
             f.write('\n'.join(final_links))
         print(f"💾 已成功将 {len(final_links)} 个有效节点保存至 {OUTPUT_FILE}")
+        
+        # 🌟 自动生成 Clash 配置文件
+        repo = os.getenv("GITHUB_REPOSITORY", "username/repo")
+        branch = os.getenv("GITHUB_REF_NAME", "main")
+        sub_url = f"https://raw.githubusercontent.com/{repo}/{branch}/{OUTPUT_FILE}"
+        
+        clash_config = generate_clash_config(sub_url)
+        with open(CLASH_CONFIG_FILE, 'w', encoding='utf-8') as f:
+            f.write(clash_config)
+        print(f"⚙️ 已自动生成 Clash 配置文件: {CLASH_CONFIG_FILE}")
         
         send_to_telegram(len(nodes), len(alive_nodes))
         
