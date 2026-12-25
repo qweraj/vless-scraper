@@ -2,9 +2,8 @@ name: Fetch and Save VLESS Nodes
 
 on:
   schedule:
-    # 每 6 小时运行一次 (UTC 时间: 00:00, 06:00, 12:00, 18:00)
-    - cron: '0 */6 * * *'
-  workflow_dispatch: # 允许手动触发测试
+    - cron: '0 */6 * * *' # 每 6 小时运行一次
+  workflow_dispatch:
 
 jobs:
   fetch-and-commit:
@@ -25,15 +24,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run scraper and generate subscription file
+      - name: Run scraper and generate files
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py
 
-      - name: Commit and push updated subscription file
+      - name: Commit and push updated files
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: auto-update vless subscription nodes"
-          file_pattern: subscription.txt
-          # 如果文件没有变化，不会触发 commit，节省资源
+          commit_message: "chore: auto-update vless nodes and clash config"
+          # 🌟 修改：同时提交节点文件和 Clash 配置文件
+          file_pattern: subscription.txt Outlines.yaml
