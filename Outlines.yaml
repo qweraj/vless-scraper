@@ -44,53 +44,6 @@ dns:
 proxies:
 - name: 美国-01
   type: vless
-  server: couchbase.com
-  port: 443
-  uuid: 0ddcd1d2-7443-48e1-8c45-b3f1b3e82fbe
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: wallweb3.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: wallweb3.pages.dev
-- name: 美国-02
-  type: vless
-  server: 66.81.247.250
-  port: 2053
-  uuid: 0fef25b5-5d25-4791-8a40-1887b3537a6c
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: 9uvvuqYe.644oKZhMeh.WOrkErs.dEv
-  ws-opts:
-    path: /
-- name: 美国-03
-  type: vless
-  server: 66.81.247.6
-  port: 2096
-  uuid: daf31a20-feac-44f0-828b-385e0390fdf3
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: dzpwoD64brKn.iw832H37y4.wOrKERS.dev
-  ws-opts:
-    path: /
-- name: 美国-04
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  udp: true
-  network: ws
-  tls: true
-  servername: site.check-looks.space
-- name: 美国-05
-  type: vless
   server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -103,7 +56,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 美国-06
+- name: 美国-02
   type: vless
   server: 104.18.27.137
   port: 443
@@ -117,7 +70,7 @@ proxies:
     path: /item/favourites
     headers:
       Host: tt-9nz.pages.dev
-- name: 美国-07
+- name: 美国-03
   type: vless
   server: 141.193.213.20
   port: 2053
@@ -131,19 +84,7 @@ proxies:
     path: /
     headers:
       Host: HR1J3Hv2ad.d8sop4rGJR.worKers.DeV
-- name: 美国-08
-  type: vless
-  server: 66.81.247.6
-  port: 2083
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  ws-opts:
-    path: /
-- name: 美国-09
+- name: 美国-04
   type: vless
   server: 172.64.80.1
   port: 443
@@ -157,56 +98,19 @@ proxies:
     path: /c83b64ef-1f76-4863-acbd-69ea7ac6594d?ed=2048
     headers:
       Host: 2aaaf8bb.cs2-cqd.pages.dev
-- name: 美国-10
+- name: 美国-05
   type: vless
-  server: 198.202.211.1
-  port: 8443
-  uuid: c992c498-40f8-4a87-9a1c-9e94f9ea1c07
+  server: 66.81.247.250
+  port: 2053
+  uuid: 0fef25b5-5d25-4791-8a40-1887b3537a6c
   udp: true
   network: ws
   tls: true
   client-fingerprint: chrome
-  servername: rayAn09-KimCm71n-v1.RayAn-09.wORkers.DeV
+  servername: 9uvvuqYe.644oKZhMeh.WOrkErs.dEv
   ws-opts:
     path: /
-- name: 美国-11
-  type: vless
-  server: 198.202.211.1
-  port: 2083
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  ws-opts:
-    path: /
-    headers:
-      Host: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-- name: 美国-12
-  type: vless
-  server: 104.26.14.111
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 美国-13
-  type: vless
-  server: 172.64.145.110
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-- name: 美国-14
+- name: 美国-06
   type: vless
   server: 141.193.213.21
   port: 8443
@@ -218,57 +122,67 @@ proxies:
   servername: D2805q6Rfldkv.7iQqwi2y6G.WorkeRs.Dev
   ws-opts:
     path: /
-- name: 美国-15
+- name: 美国-07
   type: vless
-  server: blog.cloudflare.com
+  server: 104.21.91.34
+  port: 443
+  uuid: 9dfd6836-113e-4383-bc2d-6aa480906c17
+  udp: true
+  network: xhttp
+  tls: true
+  client-fingerprint: firefox
+  servername: mail.tm-shop2.ru
+- name: 美国-08
+  type: vless
+  server: 104.17.148.22
+  port: 8443
+  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: tr63.msi-tech.ir
+  ws-opts:
+    path: /?ed=2084
+    headers:
+      Host: tr63.msi-tech.ir
+- name: 美国-09
+  type: vless
+  server: 104.21.83.94
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 美国-10
+  type: vless
+  server: 172.64.145.58
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
   network: ws
   tls: true
   servername: xx.jimobenpao.com
-- name: 美国-16
+- name: 美国-11
   type: vless
-  server: 141.101.123.196
-  port: 2053
+  server: www.speedtest.net
+  port: 443
   uuid: 64212f1f-82ca-40d9-a308-e03ee6565f01
   udp: true
   network: ws
   tls: true
   client-fingerprint: randomized
-  servername: V2.baiDUCDn.eU.oRg
+  servername: V2.BAiDUcdN.eu.ORg
   ws-opts:
-    path: /k7STX97opgU8sGO9/OC4yMTAuOTIuMjc=?ed=2560
+    path: /204slsskk2fK1du8/OC4yMTAuOTIuMjc=?ed=2560
     headers:
       Host: v2.baiducdn.eu.org
-- name: 美国-17
-  type: vless
-  server: 104.17.139.125
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 美国-18
-  type: vless
-  server: 172.64.150.17
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -288,13 +202,6 @@ proxy-groups:
   - 美国-09
   - 美国-10
   - 美国-11
-  - 美国-12
-  - 美国-13
-  - 美国-14
-  - 美国-15
-  - 美国-16
-  - 美国-17
-  - 美国-18
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -309,13 +216,6 @@ proxy-groups:
   - 美国-09
   - 美国-10
   - 美国-11
-  - 美国-12
-  - 美国-13
-  - 美国-14
-  - 美国-15
-  - 美国-16
-  - 美国-17
-  - 美国-18
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -357,13 +257,6 @@ proxy-groups:
   - 美国-09
   - 美国-10
   - 美国-11
-  - 美国-12
-  - 美国-13
-  - 美国-14
-  - 美国-15
-  - 美国-16
-  - 美国-17
-  - 美国-18
 - name: 🎯 国内直连
   type: select
   proxies:
