@@ -1,0 +1,171 @@
+# ==========================================
+# Clash 配置文件 - 由 GitHub Action 自动生成
+# 节点订阅源: https://raw.githubusercontent.com/qweraj/vless-scraper/main/subscription.txt
+# ==========================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+unified-delay: true
+geodata-mode: true
+tcp-concurrent: true
+external-controller: 127.0.0.1:9090
+
+find-process-mode: strict
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://dns.cloudflare.com/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    ipcidr:
+      - 240.0.0.0/4
+
+# 🌟 核心：使用 proxy-providers 自动拉取节点
+proxy-providers:
+  my_nodes:
+    type: http
+    url: "https://raw.githubusercontent.com/qweraj/vless-scraper/main/subscription.txt"
+    interval: 3600
+    path: ./proxy_providers/my_nodes.yaml
+    health-check:
+      enable: true
+      interval: 600
+      url: http://www.gstatic.com/generate_204
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - ⚖️ 负载均衡
+      - 🇺🇸 美国节点
+      - DIRECT
+    use:
+      - my_nodes
+
+  - name: "♻️ 自动选择"
+    type: url-test
+    include: ".*"
+    use:
+      - my_nodes
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+
+  - name: "🇺🇸 美国节点"
+    type: select
+    include: ".*"
+    use:
+      - my_nodes
+
+  - name: "⚖️ 负载均衡"
+    type: load-balance
+    strategy: consistent-hashing
+    include: ".*"
+    use:
+      - my_nodes
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+
+  - name: "🛑 广告拦截"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🧹 软件净化"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🌍 国外代理"
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - ♻️ 自动选择
+      - DIRECT
+    use:
+      - my_nodes
+
+  - name: "🎯 国内直连"
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🐟 漏网之鱼"
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - DIRECT
+
+rules:
+  # 1. 广告拦截 (REJECT)
+  - DOMAIN-SUFFIX,ad.com,🛑 广告拦截
+  - DOMAIN-KEYWORD,admarvel,🛑 广告拦截
+  - DOMAIN-KEYWORD,admaster,🛑 广告拦截
+  - DOMAIN-KEYWORD,adsage,🛑 广告拦截
+  - DOMAIN-KEYWORD,adwords,🛑 广告拦截
+  - DOMAIN-KEYWORD,analytics,🛑 广告拦截
+  - DOMAIN-SUFFIX,appsflyer.com,🛑 广告拦截
+  - DOMAIN-SUFFIX,adjust.com,🛑 广告拦截
+
+  # 2. 软件净化 (拦截追踪器和崩溃日志)
+  - DOMAIN-KEYWORD,tracker,🧹 软件净化
+  - DOMAIN-SUFFIX,crashlytics.com,🧹 软件净化
+  - DOMAIN-SUFFIX,firebaseio.com,🧹 软件净化
+  - DOMAIN-SUFFIX,bugsnag.com,🧹 软件净化
+
+  # 3. 国外代理 (常见被墙或国外网站)
+  - DOMAIN-SUFFIX,google.com,🌍 国外代理
+  - DOMAIN-SUFFIX,youtube.com,🌍 国外代理
+  - DOMAIN-SUFFIX,github.com,🌍 国外代理
+  - DOMAIN-SUFFIX,telegram.org,🌍 国外代理
+  - DOMAIN-SUFFIX,twitter.com,🌍 国外代理
+  - DOMAIN-SUFFIX,facebook.com,🌍 国外代理
+  - DOMAIN-KEYWORD,google,🌍 国外代理
+  - GEOIP,US,🌍 国外代理
+  - GEOIP,JP,🌍 国外代理
+
+  # 4. 国内直连 (DIRECT)
+  - DOMAIN-SUFFIX,cn,🎯 国内直连
+  - DOMAIN-SUFFIX,baidu.com,🎯 国内直连
+  - DOMAIN-SUFFIX,qq.com,🎯 国内直连
+  - DOMAIN-SUFFIX,weibo.com,🎯 国内直连
+  - DOMAIN-SUFFIX,taobao.com,🎯 国内直连
+  - DOMAIN-SUFFIX,jd.com,🎯 国内直连
+  - DOMAIN-SUFFIX,bilibili.com,🎯 国内直连
+  - GEOIP,CN,🎯 国内直连
+
+  # 5. 漏网之鱼 (Final)
+  - MATCH,🐟 漏网之鱼
