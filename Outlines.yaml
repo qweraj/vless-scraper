@@ -44,6 +44,20 @@ dns:
 proxies:
 - name: 美国-01
   type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: '%2F'
+    headers:
+      Host: site.check-looks.space
+- name: 美国-02
+  type: vless
   server: 66.81.247.250
   port: 2053
   uuid: 0fef25b5-5d25-4791-8a40-1887b3537a6c
@@ -54,20 +68,6 @@ proxies:
   servername: 9uvvuqYe.644oKZhMeh.WOrkErs.dEv
   ws-opts:
     path: /
-- name: 美国-02
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
 - name: 美国-03
   type: vless
   server: 104.18.27.137
@@ -98,68 +98,38 @@ proxies:
       Host: HR1J3Hv2ad.d8sop4rGJR.worKers.DeV
 - name: 美国-05
   type: vless
-  server: 172.64.80.1
-  port: 443
-  uuid: c83b64ef-1f76-4863-acbd-69ea7ac6594d
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: 2aaaf8bb.cs2-cqd.pages.dev
-  ws-opts:
-    path: /c83b64ef-1f76-4863-acbd-69ea7ac6594d?ed=2048
-    headers:
-      Host: 2aaaf8bb.cs2-cqd.pages.dev
-- name: 美国-06
-  type: vless
   server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   udp: true
   network: ws
   tls: true
+  client-fingerprint: qq
   servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 美国-06
+  type: vless
+  server: 172.66.212.67
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
 - name: 美国-07
   type: vless
-  server: www.musinsa.com
+  server: 104.21.91.34
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  uuid: 9dfd6836-113e-4383-bc2d-6aa480906c17
   udp: true
-  network: ws
+  network: xhttp
   tls: true
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: xx.jimobenpao.com
+  client-fingerprint: firefox
+  servername: mail.tm-shop2.ru
 - name: 美国-08
-  type: vless
-  server: 104.17.139.125
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: xx.jimobenpao.com
-- name: 美国-09
-  type: vless
-  server: 104.25.240.209
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 美国-10
   type: vless
   server: 104.19.252.154
   port: 443
@@ -173,19 +143,7 @@ proxies:
     path: /eyJqdW5rIjoieVpUNFA0ek5sbHZVIiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMmEwMjo4OTg6MTQ2OjY0OjpdIiwiWzI2MDI6ZmM1OTpiMDo2NDo6XSIsIlsyNjAyOmZjNTk6MTE6NjQ6Ol0iXX0=?ed=2560
     headers:
       Host: asalvip3.pages.dev
-- name: 美国-11
-  type: vless
-  server: 66.81.247.6
-  port: 2096
-  uuid: daf31a20-feac-44f0-828b-385e0390fdf3
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: dzpwoD64brKn.iw832H37y4.wOrKERS.dev
-  ws-opts:
-    path: /
-- name: 美国-12
+- name: 美国-09
   type: vless
   server: 198.202.211.1
   port: 8443
@@ -197,6 +155,47 @@ proxies:
   servername: rayAn09-KimCm71n-v1.RayAn-09.wORkers.DeV
   ws-opts:
     path: /
+- name: 美国-10
+  type: vless
+  server: 104.16.197.154
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-11
+  type: vless
+  server: 104.17.139.169
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: '%2F'
+    headers:
+      Host: xx.jimobenpao.com
+- name: 美国-12
+  type: vless
+  server: 104.16.226.159
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
 - name: 美国-13
   type: vless
   server: 8.35.211.197
@@ -213,121 +212,19 @@ proxies:
       Host: 60156344-dbc3-4614-8177-fd337539a473.fuckuuu.cc.cd
 - name: 美国-14
   type: vless
-  server: 104.17.3.81
+  server: 104.16.118.201
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
   udp: true
   network: ws
   tls: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
+  client-fingerprint: random
+  servername: gitneb.pages.dev
   ws-opts:
-    path: /
+    path: /?ed=2560
     headers:
-      Host: xx.jimobenpao.com
+      Host: gitneb.pages.dev
 - name: 美国-15
-  type: vless
-  server: 104.17.139.169
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: xx.jimobenpao.com
-- name: 美国-16
-  type: vless
-  server: 104.19.45.195
-  port: 8443
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  udp: true
-  network: ws
-  tls: true
-  servername: v2n4.11676767.xyz
-  ws-opts:
-    path: /resource/topics
-    headers:
-      Host: v2n4.11676767.xyz
-- name: 美国-17
-  type: vless
-  server: 104.21.91.34
-  port: 443
-  uuid: 9dfd6836-113e-4383-bc2d-6aa480906c17
-  udp: true
-  network: xhttp
-  tls: true
-  client-fingerprint: firefox
-  servername: mail.tm-shop2.ru
-- name: 美国-18
-  type: vless
-  server: www.hcaptcha.com
-  port: 443
-  uuid: af51de25-32ab-49d1-b3b1-8e22ae93b2a2
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: worker3.yeliko7287.workers.dev
-- name: 美国-19
-  type: vless
-  server: 104.17.148.22
-  port: 8443
-  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: tr63.msi-tech.ir
-  ws-opts:
-    path: /?ed=2084
-    headers:
-      Host: tr63.msi-tech.ir
-- name: 美国-20
-  type: vless
-  server: 172.64.144.244
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-21
-  type: vless
-  server: 104.24.230.6
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-22
-  type: vless
-  server: 104.16.52.73
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-23
   type: vless
   server: 104.24.245.4
   port: 443
@@ -341,7 +238,49 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-24
+- name: 美国-16
+  type: vless
+  server: 104.16.52.73
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-17
+  type: vless
+  server: 104.24.230.6
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-18
+  type: vless
+  server: 172.64.144.244
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-19
   type: vless
   server: 104.16.164.22
   port: 443
@@ -355,9 +294,9 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-25
+- name: 美国-20
   type: vless
-  server: 94.247.142.1
+  server: 66.81.247.6
   port: 8443
   uuid: c992c498-40f8-4a87-9a1c-9e94f9ea1c07
   udp: true
@@ -367,49 +306,7 @@ proxies:
   servername: rayAn09-KimCm71n-v1.RayAn-09.wORkers.DeV
   ws-opts:
     path: /
-- name: 美国-26
-  type: vless
-  server: 104.16.197.154
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-27
-  type: vless
-  server: 104.16.226.159
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-28
-  type: vless
-  server: 188.114.99.122
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-29
+- name: 美国-21
   type: vless
   server: 104.24.194.149
   port: 443
@@ -423,7 +320,35 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-30
+- name: 美国-22
+  type: vless
+  server: 188.114.99.122
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-23
+  type: vless
+  server: 104.18.8.55
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 美国-24
   type: vless
   server: 104.24.90.250
   port: 443
@@ -437,35 +362,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-31
-  type: vless
-  server: 104.16.118.201
-  port: 443
-  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: random
-  servername: gitneb.pages.dev
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: gitneb.pages.dev
-- name: 美国-32
-  type: vless
-  server: couchbase.com
-  port: 443
-  uuid: 0ddcd1d2-7443-48e1-8c45-b3f1b3e82fbe
-  udp: true
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  servername: wallweb3.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: wallweb3.pages.dev
-- name: 美国-33
+- name: 美国-25
   type: vless
   server: 104.24.73.111
   port: 443
@@ -479,9 +376,21 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-34
+- name: 美国-26
   type: vless
-  server: 104.24.190.63
+  server: 94.247.142.1
+  port: 8443
+  uuid: c992c498-40f8-4a87-9a1c-9e94f9ea1c07
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: rayAn09-KimCm71n-v1.RayAn-09.wORkers.DeV
+  ws-opts:
+    path: /
+- name: 美国-27
+  type: vless
+  server: 104.16.96.86
   port: 443
   uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
   udp: true
@@ -493,7 +402,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-35
+- name: 美国-28
   type: vless
   server: 104.24.233.191
   port: 443
@@ -507,7 +416,21 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-36
+- name: 美国-29
+  type: vless
+  server: 104.24.190.63
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-30
   type: vless
   server: 172.64.94.227
   port: 443
@@ -521,9 +444,79 @@ proxies:
     path: /?ed=2560
     headers:
       Host: gitneb.pages.dev
-- name: 美国-37
+- name: 美国-31
   type: vless
-  server: 104.16.96.86
+  server: 104.24.12.228
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-32
+  type: vless
+  server: 104.24.48.232
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-33
+  type: vless
+  server: 104.24.200.209
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-34
+  type: vless
+  server: 104.16.77.206
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-35
+  type: vless
+  server: 104.24.83.178
+  port: 443
+  uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: random
+  servername: gitneb.pages.dev
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: gitneb.pages.dev
+- name: 美国-36
+  type: vless
+  server: 104.16.189.212
   port: 443
   uuid: 7830cf58-2591-44d3-99a6-a9d7636567a8
   udp: true
@@ -579,7 +572,6 @@ proxy-groups:
   - 美国-34
   - 美国-35
   - 美国-36
-  - 美国-37
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -619,7 +611,6 @@ proxy-groups:
   - 美国-34
   - 美国-35
   - 美国-36
-  - 美国-37
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -686,7 +677,6 @@ proxy-groups:
   - 美国-34
   - 美国-35
   - 美国-36
-  - 美国-37
 - name: 🎯 国内直连
   type: select
   proxies:
