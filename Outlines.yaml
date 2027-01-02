@@ -80,7 +80,7 @@ proxies:
     path: /
 - name: 美国-04
   type: vless
-  server: www.speedtest.net
+  server: ip13.shabkhosh.sbs
   port: 443
   uuid: 0a2b1d49-67e9-4a8c-9aac-a8619f5c6641
   udp: true
@@ -94,7 +94,7 @@ proxies:
       Host: wallwebj878ty.pages.dev
 - name: 美国-05
   type: vless
-  server: ip13.shabkhosh.sbs
+  server: epam.com
   port: 443
   uuid: 0a2b1d49-67e9-4a8c-9aac-a8619f5c6641
   udp: true
@@ -108,7 +108,7 @@ proxies:
       Host: wallwebj878ty.pages.dev
 - name: 美国-06
   type: vless
-  server: epam.com
+  server: www.speedtest.net
   port: 443
   uuid: 0a2b1d49-67e9-4a8c-9aac-a8619f5c6641
   udp: true
@@ -176,6 +176,46 @@ proxies:
       Host: sany0116.JaxenB53.WOrKErS.deV
 - name: 美国-11
   type: vless
+  server: 172.67.247.113
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  network: ws
+  tls: true
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512fp=chrome
+    headers:
+      Host: site.check-looks.space
+- name: 美国-12
+  type: vless
+  server: 188.114.99.0
+  port: 443
+  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: unsafe
+  servername: lunex.zonexbest.xyz
+  ws-opts:
+    path: /Lunex
+    headers:
+      Host: lunex.zonexbest.xyz
+- name: 美国-13
+  type: vless
+  server: 104.17.3.81
+  port: 443
+  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  udp: true
+  network: ws
+  tls: true
+  servername: lunex.zonexbest.xyz
+  ws-opts:
+    path: /Lunex
+    headers:
+      Host: lunex.zonexbest.xyz
+- name: 美国-14
+  type: vless
   server: 104.20.26.163
   port: 443
   uuid: 76e9d6f8-cdab-4628-bcda-33b3b72a58bb
@@ -188,7 +228,7 @@ proxies:
     path: /
     headers:
       Host: finw.tm-meet24.ru
-- name: 美国-12
+- name: 美国-15
   type: vless
   server: 172.64.83.86
   port: 443
@@ -202,7 +242,7 @@ proxies:
     path: /
     headers:
       Host: sub3.tm-meet24.ru
-- name: 美国-13
+- name: 美国-16
   type: vless
   server: 172.66.159.63
   port: 443
@@ -212,7 +252,7 @@ proxies:
   tls: true
   client-fingerprint: chrome
   servername: lt.turkmen-music.ru
-- name: 美国-14
+- name: 美国-17
   type: vless
   server: spacex.com
   port: 443
@@ -226,7 +266,7 @@ proxies:
     path: /
     headers:
       Host: wallwebj878ty.pages.dev
-- name: 美国-15
+- name: 美国-18
   type: vless
   server: 141.193.213.20
   port: 2083
@@ -240,7 +280,45 @@ proxies:
     path: /
     headers:
       Host: 0EWComHw6DeMCY1.Cs64GFEEwV.WorkERS.deV
-- name: 美国-16
+- name: 美国-19
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM-TOOTFFARANGI?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 美国-20
+  type: vless
+  server: 66.81.247.250
+  port: 2087
+  uuid: 2a65f1a7-01f1-4df5-83e8-6f36f3048478
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: 5zc7fw9vuNxyH9Awl.i1EisQ7H9p.wORKErs.dEv
+  ws-opts:
+    path: /
+- name: 美国-21
+  type: vless
+  server: 141.193.213.20
+  port: 2087
+  uuid: 2a65f1a7-01f1-4df5-83e8-6f36f3048478
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: 5zc7fw9vuNxyH9Awl.i1EisQ7H9p.wORKErs.dEv
+  ws-opts:
+    path: /
+- name: 美国-22
   type: vless
   server: 104.18.27.137
   port: 443
@@ -251,7 +329,33 @@ proxies:
   servername: lv.bloody-vpn.fun
   ws-opts:
     path: /vpn
-- name: 美国-17
+- name: 美国-23
+  type: vless
+  server: 104.19.45.195
+  port: 443
+  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: lunex.zonexbest.xyz
+  ws-opts:
+    path: /Lunex
+    headers:
+      Host: lunex.zonexbest.xyz
+- name: 美国-24
+  type: vless
+  server: 66.81.247.6
+  port: 2096
+  uuid: daf31a20-feac-44f0-828b-385e0390fdf3
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: dzpwoD64brKn.iw832H37y4.wOrKERS.dev
+  ws-opts:
+    path: /
+- name: 美国-25
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -265,7 +369,21 @@ proxies:
     path: /
     headers:
       Host: 7Wa4hbAU0Y62MGq.9e5c49HnA2.workErs.DeV
-- name: 美国-18
+- name: 美国-26
+  type: vless
+  server: 141.193.213.20
+  port: 2053
+  uuid: d33f5c14-93de-4f12-b3d5-02d5a0d2abc3
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: HR1J3Hv2ad.d8sop4rGJR.worKers.DeV
+  ws-opts:
+    path: /
+    headers:
+      Host: HR1J3Hv2ad.d8sop4rGJR.worKers.DeV
+- name: 美国-27
   type: vless
   server: 104.17.134.117
   port: 2096
@@ -277,7 +395,21 @@ proxies:
   servername: 1O71xYZX84jVCnBfLB.73x71xso4H.WOrKERS.dEV
   ws-opts:
     path: /
-- name: 美国-19
+- name: 美国-28
+  type: vless
+  server: 104.17.135.117
+  port: 2087
+  uuid: 4855c486-f7ad-44eb-9535-51b93866dcc0
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: Vf143ypNzWYXHtb.cdqQKC945L.WorKeRS.dEv
+  ws-opts:
+    path: /
+    headers:
+      Host: Vf143ypNzWYXHtb.cdqQKC945L.WorKeRS.dEv
+- name: 美国-29
   type: vless
   server: 66.81.247.6
   port: 2053
@@ -291,7 +423,7 @@ proxies:
     path: /
     headers:
       Host: ZtB33d2rM2aNzz2.QY47UwUbwJ.wORkers.dEv
-- name: 美国-20
+- name: 美国-30
   type: vless
   server: 104.19.252.154
   port: 443
@@ -305,7 +437,19 @@ proxies:
     path: /eyJqdW5rIjoieVpUNFA0ek5sbHZVIiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMmEwMjo4OTg6MTQ2OjY0OjpdIiwiWzI2MDI6ZmM1OTpiMDo2NDo6XSIsIlsyNjAyOmZjNTk6MTE6NjQ6Ol0iXX0=?ed=2560
     headers:
       Host: asalvip3.pages.dev
-- name: 美国-21
+- name: 美国-31
+  type: vless
+  server: 66.81.247.250
+  port: 2096
+  uuid: daf31a20-feac-44f0-828b-385e0390fdf3
+  udp: true
+  network: ws
+  tls: true
+  client-fingerprint: chrome
+  servername: dzpwoD64brKn.iw832H37y4.wOrKERS.dev
+  ws-opts:
+    path: /
+- name: 美国-32
   type: vless
   server: 141.193.213.20
   port: 2096
@@ -319,30 +463,34 @@ proxies:
     path: /
     headers:
       Host: 1O71xYZX84jVCnBfLB.73x71xso4H.WOrKERS.dEV
-- name: 美国-22
+- name: 美国-33
   type: vless
-  server: 141.193.213.20
-  port: 2087
-  uuid: 2a65f1a7-01f1-4df5-83e8-6f36f3048478
+  server: 141.193.213.21
+  port: 2053
+  uuid: 7f59fdc5-014b-4862-99a8-83d05ae13851
   udp: true
   network: ws
   tls: true
   client-fingerprint: chrome
-  servername: 5zc7fw9vuNxyH9Awl.i1EisQ7H9p.wORKErs.dEv
+  servername: wWvopVcKZSNmsO84.UrL7EIGKuh.WORkERS.DEV
   ws-opts:
     path: /
-- name: 美国-23
+    headers:
+      Host: wWvopVcKZSNmsO84.UrL7EIGKuh.WORkERS.DEV
+- name: 美国-34
   type: vless
-  server: 66.81.247.250
-  port: 2087
-  uuid: 2a65f1a7-01f1-4df5-83e8-6f36f3048478
+  server: 172.64.80.1
+  port: 443
+  uuid: c83b64ef-1f76-4863-acbd-69ea7ac6594d
   udp: true
   network: ws
   tls: true
   client-fingerprint: chrome
-  servername: 5zc7fw9vuNxyH9Awl.i1EisQ7H9p.wORKErs.dEv
+  servername: 2aaaf8bb.cs2-cqd.pages.dev
   ws-opts:
-    path: /
+    path: /c83b64ef-1f76-4863-acbd-69ea7ac6594d?ed=2048
+    headers:
+      Host: 2aaaf8bb.cs2-cqd.pages.dev
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -374,6 +522,17 @@ proxy-groups:
   - 美国-21
   - 美国-22
   - 美国-23
+  - 美国-24
+  - 美国-25
+  - 美国-26
+  - 美国-27
+  - 美国-28
+  - 美国-29
+  - 美国-30
+  - 美国-31
+  - 美国-32
+  - 美国-33
+  - 美国-34
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -400,6 +559,17 @@ proxy-groups:
   - 美国-21
   - 美国-22
   - 美国-23
+  - 美国-24
+  - 美国-25
+  - 美国-26
+  - 美国-27
+  - 美国-28
+  - 美国-29
+  - 美国-30
+  - 美国-31
+  - 美国-32
+  - 美国-33
+  - 美国-34
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -453,6 +623,17 @@ proxy-groups:
   - 美国-21
   - 美国-22
   - 美国-23
+  - 美国-24
+  - 美国-25
+  - 美国-26
+  - 美国-27
+  - 美国-28
+  - 美国-29
+  - 美国-30
+  - 美国-31
+  - 美国-32
+  - 美国-33
+  - 美国-34
 - name: 🎯 国内直连
   type: select
   proxies:
